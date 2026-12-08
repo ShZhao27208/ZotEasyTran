@@ -1,5 +1,5 @@
-service-zoteasytran-dict=ZotEasyTran Dictionary (local)
-service-zoteasytran-mt=ZotEasyTran (local)
+service-zoteasytran-dict=ZotEasyTran
+service-zoteasytran-mt=ZotEasyTran
 service-huoshanweb=Volcengine Web
 service-tencenttransmart=Tencent Transmart
 service-huoshan=Huoshan

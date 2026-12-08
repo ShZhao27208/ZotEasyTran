@@ -1,5 +1,5 @@
-service-zoteasytran-dict=ZotEasyTran 本地词典
-service-zoteasytran-mt=ZotEasyTran 本地翻译
+service-zoteasytran-dict=ZotEasyTran
+service-zoteasytran-mt=ZotEasyTran
 service-huoshanweb=火山网页翻译
 service-tencenttransmart=腾讯TranSmart
 service-huoshan=火山翻译
@@ -176,7 +176,7 @@ service-youdaozhiyunllm-dialog-stream=流式输出
 readerpopup-translate-label=翻译
 readerpopup-addToNote-label=添加翻译至笔记
 
-pref-title=ZotEasyTran 本地翻译
+pref-title=ZotEasyTran
 
 field-titleTranslation=标题翻译
 field-abstractTranslation=摘要翻译

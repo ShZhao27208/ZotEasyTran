@@ -1,5 +1,5 @@
-service-zoteasytran-dict=ZotEasyTran Dictionary (local)
-service-zoteasytran-mt=ZotEasyTran (local)
+service-zoteasytran-dict=ZotEasyTran
+service-zoteasytran-mt=ZotEasyTran
 service-huoshanweb = Volcengine Web
 service-tencenttransmart = Tencent Transmart
 service-huoshan = Huoshan
@@ -145,7 +145,7 @@ service-youdaozhiyunllm-dialog-prompt = Uputstvo
 service-youdaozhiyunllm-dialog-stream = Tok odgovora
 readerpopup-translate-label = Prevedi
 readerpopup-addToNote-label = Dodaj prevod u belešku
-pref-title = ZotEasyTran
+pref-title=ZotEasyTran
 field-titleTranslation = Prevod naslova
 field-abstractTranslation = Prevod sažetka
 status-translating = Prevođenje...
