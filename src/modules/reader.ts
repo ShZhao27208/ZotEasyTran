@@ -230,7 +230,7 @@ function bindAnnotationRoot(
   annotationBoundRoots.add(doc);
   try {
     Zotero.debug(
-      `[ZotEasyTran] bind ${doc instanceof ShadowRoot ? "shadow" : (doc as Document).URL || "doc"}`,
+      `[ZotEasyTran] bind ${(doc as any).host ? "shadow" : (doc as Document).URL || "doc"}`,
     );
   } catch {
     // ignore
@@ -280,11 +280,11 @@ function bindAnnotationRoot(
       }
       const popup = path.find(
         (node) =>
-          node instanceof Element &&
-          node.classList?.contains("annotation-popup"),
+          node.nodeType === 1 &&
+          (node as any).classList?.contains("annotation-popup"),
       );
       if (popup) {
-        const first = path.find((node) => node instanceof Element) as
+        const first = path.find((node) => node.nodeType === 1) as
           | Element
           | undefined;
         if (first?.closest("input, textarea, [contenteditable='true']")) {
@@ -310,10 +310,10 @@ function bindAnnotationRoot(
     if (
       path.some(
         (node) =>
-          node instanceof Element &&
-          (node.classList?.contains("icon") ||
-            node.classList?.contains("toolbar-button") ||
-            node.classList?.contains("zoteasytran-speak")),
+          node.nodeType === 1 &&
+          ((node as any).classList?.contains("icon") ||
+            (node as any).classList?.contains("toolbar-button") ||
+            (node as any).classList?.contains("zoteasytran-speak")),
       )
     ) {
       return;

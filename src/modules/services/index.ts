@@ -373,6 +373,22 @@ export class TranslationServices {
           addon.hooks.onReaderTabPanelRefresh();
         });
       }
+      // If an online service fails, fall back to the local engine so reading
+      // does not dead-end (e.g. Youdao's free demo now returns 401).
+      if (task.status === "fail" && task.candidateServices.length === 0) {
+        const localFallback = task.service.includes("dict")
+          ? "zoteasytran-dict"
+          : "zoteasytran-mt";
+        if (
+          task.service !== localFallback &&
+          this.getServiceById(localFallback)
+        ) {
+          ztoolkit.log(
+            `[ZotEasyTran] ${task.service} failed; fallback to ${localFallback}`,
+          );
+          task.candidateServices.push(localFallback);
+        }
+      }
       // Try candidate services if current run fails
       if (task.status === "fail" && task.candidateServices.length > 0) {
         task.service = task.candidateServices.shift()!;

@@ -1,6 +1,6 @@
 {
   "name": "zoteasytran",
-  "version": "0.2.16",
+  "version": "0.2.17",
   "description": "ZotEasyTran: fully local English-to-Chinese translation for Zotero, with an offline dictionary, a rule-based sentence engine, and system TTS.",
   "config": {
     "addonName": "ZotEasyTran",

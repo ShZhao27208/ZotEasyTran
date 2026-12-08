@@ -33,8 +33,14 @@ const translate: TranslateService["translate"] = async function (data) {
     throw `Request error: ${xhr?.status}`;
   }
   const res = xhr.response;
+  if (res.code === 401 || res.msg === "not login") {
+    throw "有道免费接口当前要求登录（401）。请改用「有道智云」并填写 Key，或使用本地翻译/其他服务。";
+  }
   if (res.errorCode && res.errorCode !== "0") {
     throw `Youdao error code: ${res.errorCode}`;
+  }
+  if (res.code && res.code !== "0") {
+    throw `Youdao error code: ${res.code} ${res.msg || ""}`.trim();
   }
   const translation = res.translation as string[] | undefined;
   if (!translation || translation.length === 0) {
